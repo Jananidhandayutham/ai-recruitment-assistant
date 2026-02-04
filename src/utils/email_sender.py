@@ -1,12 +1,15 @@
+from dotenv import load_dotenv
+load_dotenv()
+
 import smtplib
 import os
 from email.mime.multipart import MIMEMultipart
 from email.mime.text import MIMEText
 
-SMTP_HOST = os.getenv("EMAIL_HOST")
-SMTP_PORT = int(os.getenv("EMAIL_PORT", 587)) 
-SMTP_USER = os.getenv("EMAIL_USER")
-SMTP_PASS = os.getenv("EMAIL_PASS")
+SMTP_HOST = os.getenv("SMTP_SERVER")
+SMTP_PORT = int(os.getenv("SMTP_PORT", 587))
+SMTP_USER = os.getenv("SMTP_EMAIL")
+SMTP_PASS = os.getenv("SMTP_PASSWORD")
 
 def send_email(to_address: str, subject: str, body_html: str):
     """

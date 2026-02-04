@@ -28,6 +28,20 @@
 </head>
 <body class="text-gray-300">
 
+    <!-- 🔹 Top Navigation Buttons -->
+    <div class="absolute top-6 right-8 flex gap-4 z-50">
+        <a href="{{ url_for('dashboard') }}">
+            <button class="bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2 rounded-lg font-semibold transition">
+                📊 Dashboard
+            </button>
+        </a>
+        <a href="{{ url_for('logout') }}">
+            <button class="bg-red-600 hover:bg-red-700 text-white px-4 py-2 rounded-lg font-semibold transition">
+                Logout
+            </button>
+        </a>
+    </div>
+
     <div id="notification-area"></div>
 
     <div class="flex h-screen bg-gray-900 text-white">
@@ -119,7 +133,8 @@
         const createResultCard = (result) => {
             if (!result?.state?.screening_results) return null;
             const { filename, state, is_paused, thread_id } = result;
-            const { screening_results = {}, drafted_email, final_status } = state;
+            const screening_results = result.screening_results || state.screening_results || {};
+            const { drafted_email, final_status } = state;
             const candidateName = screening_results.candidateName || "N/A";
             const candidateEmail = screening_results.candidateEmail || "N/A";
             const matchScore = screening_results.matchScore || 0;
@@ -315,4 +330,6 @@
   </script>
 </body>
 </html>
+
+
 
